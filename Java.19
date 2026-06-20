@@ -1,0 +1,36 @@
+import java.util.HashSet;
+class UniqueElements {
+    HashSet<String> set = new HashSet<>();
+    void addElement(String str) {
+        set.add(str);
+    }
+    void checkElement(String str) {
+        if (set.contains(str))
+            System.out.println(str + " exists in the set.");
+        else
+            System.out.println(str + " does not exist in the set.");
+    }
+    void removeElement(String str) {
+        if (set.remove(str))
+            System.out.println(str + " removed from the set.");
+        else
+            System.out.println(str + " not found in the set.");
+    }
+    void display() {
+        System.out.println("HashSet: " + set);
+    }
+    public static void main(String[] args) {
+        UniqueElements obj = new UniqueElements();
+        obj.addElement("Apple");
+        obj.addElement("Banana");
+        obj.addElement("Mango");
+        obj.addElement("Apple");
+        obj.addElement("Banana");
+        obj.display();
+        obj.checkElement("Mango");
+        obj.checkElement("Orange");
+        obj.removeElement("Banana");
+        obj.removeElement("Orange");
+        obj.display();
+    }
+}
